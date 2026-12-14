@@ -1,0 +1,37 @@
+[package]
+name         = "tokio-kafka"
+version      = "0.1.0"
+edition      = "2024"
+rust-version = "1.92"
+license      = "Apache-2.0 OR MIT"
+authors      = ["Henrik Ma Johansson <dahankzter@gmail.com>"]
+repository   = "https://github.com/slipstreamhq/tokio-kafka"
+readme       = "README.md"
+description  = "Pure-Rust, Send+Sync Tokio Kafka / Redpanda client (transactions, KIP-848, KIP-932 Share Groups, KIP-714 OTLP, TLS, Kerberos GSSAPI, OAuth2/OIDC, AWS MSK IAM, Schema Registry) powered by barnabas."
+keywords     = ["kafka", "tokio", "redpanda", "producer", "consumer"]
+categories   = ["asynchronous", "network-programming"]
+
+[features]
+default         = []
+tls             = ["dep:tokio-rustls", "dep:rustls", "dep:webpki-roots"]
+oauth-oidc      = ["tls", "dep:cloud-auth-core", "dep:reqwest"]
+aws-msk-iam     = ["tls", "dep:cloud-auth-core", "dep:reqwest"]
+schema-registry = ["tls", "dep:schema-registry-core", "dep:reqwest"]
+gssapi          = ["barnabas-client/gssapi"]
+
+[dependencies]
+barnabas-client      = { git = "https://github.com/slipstreamhq/barnabas", branch = "main" }
+barnabas-core        = { git = "https://github.com/slipstreamhq/barnabas", branch = "main" }
+bytes                = "1"
+cloud-auth-core      = { git = "https://github.com/slipstreamhq/cloud-auth", branch = "main", optional = true }
+reqwest              = { version = "0.12", default-features = false, features = ["rustls-tls-manual-roots-no-provider"], optional = true }
+rustls               = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"], optional = true }
+schema-registry-core = { git = "https://github.com/slipstreamhq/schema-registry", branch = "main", optional = true }
+socket2              = "0.6"
+tokio                = { version = "1", features = ["net", "io-util", "time", "rt"] }
+tokio-rustls         = { version = "0.26", default-features = false, features = ["aws_lc_rs", "tls12"], optional = true }
+webpki-roots         = { version = "1", optional = true }
+
+[dev-dependencies]
+kafka-protocol = "0.17"
+tokio          = { version = "1", features = ["macros", "rt-multi-thread", "sync"] }
