@@ -20,11 +20,11 @@ schema-registry = ["tls", "dep:schema-registry-core", "dep:reqwest", "dep:rustls
 gssapi          = ["barnabas-tokio/gssapi"]
 
 [dependencies]
-barnabas-client      = { git = "https://github.com/slipstreamhq/barnabas.git", rev = "a554e06" }
-barnabas-core        = { git = "https://github.com/slipstreamhq/barnabas.git", rev = "a554e06" }
-barnabas-tokio       = { git = "https://github.com/slipstreamhq/barnabas.git", rev = "a554e06", default-features = false }
+barnabas-client      = { git = "https://github.com/slipstreamhq/barnabas.git", rev = "8c1f087" }
+barnabas-core        = { git = "https://github.com/slipstreamhq/barnabas.git", rev = "8c1f087" }
+barnabas-tokio       = { git = "https://github.com/slipstreamhq/barnabas.git", rev = "8c1f087", default-features = false }
 bytes                = "1"
-cloud-auth-core      = { version = "0.1.0", optional = true }
+cloud-auth-core      = { git = "https://github.com/slipstreamhq/cloud-auth.git", rev = "41bb857", optional = true }
 reqwest              = { version = "0.12", default-features = false, features = ["rustls-tls-manual-roots-no-provider"], optional = true }
 rustls               = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"], optional = true }
 schema-registry-core = { package = "schema-registry-async-core", version = "0.1.0", optional = true }
