@@ -13,23 +13,22 @@ categories   = ["asynchronous", "network-programming"]
 
 [features]
 default         = []
-tls             = ["dep:tokio-rustls", "dep:rustls", "dep:webpki-roots"]
-oauth-oidc      = ["tls", "dep:cloud-auth-core", "dep:reqwest"]
-aws-msk-iam     = ["tls", "dep:cloud-auth-core", "dep:reqwest"]
-schema-registry = ["tls", "dep:schema-registry-core", "dep:reqwest"]
-gssapi          = ["barnabas-client/gssapi"]
+tls             = ["barnabas-tokio/tls-aws-lc-rs"]
+oauth-oidc      = ["tls", "dep:cloud-auth-core", "dep:reqwest", "dep:rustls", "dep:webpki-roots"]
+aws-msk-iam     = ["tls", "dep:cloud-auth-core", "dep:reqwest", "dep:rustls", "dep:webpki-roots"]
+schema-registry = ["tls", "dep:schema-registry-core", "dep:reqwest", "dep:rustls", "dep:webpki-roots"]
+gssapi          = ["barnabas-tokio/gssapi"]
 
 [dependencies]
-barnabas-client      = "0.3.0"
-barnabas-core        = "0.3.0"
+barnabas-client      = { git = "https://github.com/slipstreamhq/barnabas.git", rev = "a554e06" }
+barnabas-core        = { git = "https://github.com/slipstreamhq/barnabas.git", rev = "a554e06" }
+barnabas-tokio       = { git = "https://github.com/slipstreamhq/barnabas.git", rev = "a554e06", default-features = false }
 bytes                = "1"
 cloud-auth-core      = { version = "0.1.0", optional = true }
 reqwest              = { version = "0.12", default-features = false, features = ["rustls-tls-manual-roots-no-provider"], optional = true }
 rustls               = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"], optional = true }
 schema-registry-core = { package = "schema-registry-async-core", version = "0.1.0", optional = true }
-socket2              = "0.6"
-tokio                = { version = "1", features = ["net", "io-util", "time", "rt"] }
-tokio-rustls         = { version = "0.26", default-features = false, features = ["aws_lc_rs", "tls12"], optional = true }
+tokio                = { version = "1", features = ["net", "time", "rt"] }
 webpki-roots         = { version = "1", optional = true }
 
 [dev-dependencies]
